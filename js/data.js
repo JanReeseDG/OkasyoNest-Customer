@@ -47,14 +47,16 @@ const PAYMENT_ACCOUNTS = {
     accountName: '[OkasyoNest GCash account name]',
     accountNumber: '[GCash number – to be supplied]',
     bankName: '',
-    refPlaceholder: 'e.g., GCash Reference Number'
+    refPlaceholder: 'e.g., GCash Reference Number',
+    qr: 'assets/images/gcash.png'
   },
   maya: {
     title: 'Maya Transfer',
     accountName: '[OkasyoNest Maya account name]',
     accountNumber: '[Maya number – to be supplied]',
     bankName: '',
-    refPlaceholder: 'e.g., Maya Reference Number'
+    refPlaceholder: 'e.g., Maya Reference Number',
+    qr: 'assets/images/maya.png'
   },
   bank: {
     title: 'Bank Transfer (BDO / BPI)',

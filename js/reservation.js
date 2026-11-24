@@ -252,6 +252,15 @@
     setText('accBank', account.bankName);
     $('accBankRow').hidden = !account.bankName;
     form.elements.paymentRef.placeholder = account.refPlaceholder;
+
+    const qr = $('accQr');
+    const qrBox = qr.parentElement; /* the box around the image */
+    qrBox.style.display = account.qr ? '' : 'none';
+    if (account.qr) {
+      qr.style.display = '';
+      qr.src = account.qr;
+      qr.alt = account.title + ' QR code';
+    }
   }
 
   function syncPaymentUI() {
