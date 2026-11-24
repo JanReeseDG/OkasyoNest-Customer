@@ -1,3 +1,4 @@
+/* OkasyoNest – reservation.html only */
 (() => {
   'use strict';
 
@@ -7,14 +8,11 @@
   const $ = (id) => document.getElementById(id);
   const peso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
 
-  /* Supabase Project Database, same as from admin website */
+  /* Same Supabase project as the admin portal */
   const SUPABASE_URL      = 'https://tfciczhabvklbhnvudup.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_VB_AmsUxHvU9TXLCATw2tg_hDZWmI2S';
   const supabaseClient    = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  /* Promotion applied to this reservation. It is worked out automatically from the
-     customer's email (see refreshPromo): 'repeat' if that email already has a
-     confirmed reservation, otherwise 'first-time'. */
   let promoKey = 'first-time';
 
   /* Fields that can show an error, in the order they appear on the page. */
@@ -23,7 +21,7 @@
   const submitBtn = $('submitBtn');
   const submitLabel = submitBtn.textContent;
 
-  /* Reading the Form */
+  /* READING THE FORM */
   function getFormValues() {
     const f = form.elements;
     const guestsRaw = f.guests.value.trim();
@@ -41,13 +39,12 @@
       promoKey: promoKey,
       notes: f.notes.value.trim(),
       paymentMode: f.paymentMode.value,
-      cashArrangement: f.cashArrangement.value,
       onlineChannel: f.onlineChannel.value,
       paymentRef: f.paymentRef.value.trim()
     };
   }
 
-  /* Price Calculation */
+  /* PRICE CALCULATION */
   function calculateReservationTotal(values) {
     const hall = HALLS[values.hallKey];
     const pkg = PACKAGES[values.packageKey];
@@ -62,8 +59,6 @@
       baseTotal: null,
       discount: null,
       estimatedTotal: null,
-      remainingBalance: null,
-      deposit: values.paymentMode === 'cash' ? null : DEPOSIT_AMOUNT,
       amountDueAtOffice: null
     };
     if (!hall || !pkg || !guestsValid) return result;
@@ -74,13 +69,11 @@
     result.estimatedTotal = result.baseTotal - result.discount;
     if (values.paymentMode === 'cash') {
       result.amountDueAtOffice = result.estimatedTotal; /* whole payment at the office */
-    } else {
-      result.remainingBalance = Math.max(result.estimatedTotal - DEPOSIT_AMOUNT, 0);
     }
     return result;
   }
 
-  /* Live Reservation Summary */
+  /* LIVE RESERVATION SUMMARY */
   const money = (n) => (n === null || n === undefined ? '—' : peso.format(n));
   const setText = (id, text) => { $(id).textContent = text; };
 
@@ -117,17 +110,15 @@
     setText('sumPayment', paymentLabel(values));
     setText('sumTotal', money(calc.estimatedTotal));
     if (values.paymentMode === 'cash') {
-      /* proceed to the office for the whole payment */
-      setText('sumDepositLabel', 'Proceed to Office for Whole Payment');
-      setText('sumDeposit', money(calc.amountDueAtOffice));
-      setText('sumDepositNote', 'Pay the whole amount in cash at the OkasyoNest office. Our OkasyoNest coordinator will send your itemized quotation within 2 hours.');
-      $('sumBalanceRow').hidden = true;
+      /* Cash: proceed to the office for the whole payment */
+      setText('sumPayLabel', 'Proceed to Office for Whole Payment');
+      setText('sumPay', money(calc.amountDueAtOffice));
+      setText('sumPayNote', 'Pay the whole amount in cash at the OkasyoNest office. Our OkasyoNest coordinator will send your itemized quotation within 2 hours.');
     } else {
-      setText('sumDepositLabel', 'Reservation Deposit to Lock Date');
-      setText('sumDeposit', money(DEPOSIT_AMOUNT));
-      setText('sumDepositNote', 'Deductible from your total package bill. Our OkasyoNest coordinator will send your itemized quotation within 2 hours.');
-      setText('sumBalance', money(calc.remainingBalance));
-      $('sumBalanceRow').hidden = false;
+      /* Online: pay the whole amount through GCash, Maya or bank transfer */
+      setText('sumPayLabel', 'Total Amount to Pay Online');
+      setText('sumPay', money(calc.estimatedTotal));
+      setText('sumPayNote', 'Pay the full amount through GCash, Maya or Bank Transfer. Our OkasyoNest coordinator will send your itemized quotation within 2 hours.');
     }
 
     const note = $('sumNote');
@@ -140,7 +131,7 @@
     }
   }
 
-  /* Hall Capacity Control */
+  /* HALL CAPACITY HINT */
   function updateCapacityHint() {
     const hall = HALLS[form.elements.hall.value];
     const hint = $('capacityHint');
@@ -156,7 +147,7 @@
       : `Maximum capacity: ${hall.capacity} guests.`;
   }
 
-  /* Check Availability */
+  /* AVAILABILITY */
   async function getBookedSlots(hallKey, date) {
     const { data, error } = await supabaseClient.rpc('get_booked_slots', { p_hall: hallKey, p_date: date });
     if (error) throw error;
@@ -211,7 +202,7 @@
         console.error('Could not load booked slots:', err);
       }
     }
-    if (myId !== slotCheckId) return; 
+    if (myId !== slotCheckId) return;
 
     [...slotSelect.options].forEach((opt) => {
       if (!opt.value) return;
@@ -231,7 +222,7 @@
     }
   }
 
-  /* Checks Email for the Promos */
+  /* Works out the promo from the email */
   let promoCheckId = 0;
   async function refreshPromo() {
     const myId = ++promoCheckId;
@@ -245,12 +236,12 @@
         console.warn('Could not check the promo for this email:', err);
       }
     }
-    if (myId !== promoCheckId) return; /* a newer check is running */
+    if (myId !== promoCheckId) return;
     promoKey = key;
     updateReservationSummary();
   }
 
-  /* Payment User Interface */
+  /* PAYMENT UI */
   function renderOnlineChannel() {
     const channel = form.elements.onlineChannel.value;
     const account = PAYMENT_ACCOUNTS[channel];
@@ -296,7 +287,7 @@
     setTimeout(() => { btn.textContent = 'Copy Number'; }, 1800);
   }
 
-  /* Validations for Form */
+  /* VALIDATION */
   function todayISO() {
     const d = new Date();
     const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -330,9 +321,7 @@
     else if (values.guests === null || values.guests < 1) errors.guests = 'Enter a whole number of 1 or more.';
     else if (hall && values.guests > hall.capacity) errors.guests = `${hall.name} holds up to ${hall.capacity} guests.`;
 
-    if (values.paymentMode === 'cash') {
-      if (!values.cashArrangement) errors.cashArrangement = 'Choose a cash payment arrangement.';
-    } else {
+    if(values.paymentMode=='online'){
       if (!values.paymentRef) errors.paymentRef = 'Enter the payment reference number from your receipt.';
       else if (!/^[A-Za-z0-9 #\-_]{6,40}$/.test(values.paymentRef)) errors.paymentRef = 'Use 6–40 letters or numbers (no special symbols).';
     }
@@ -365,12 +354,12 @@
     if (field && field.tagName) field.setAttribute('aria-invalid', 'false');
   }
 
-  /* Submission */
+  /* SUBMISSION */
   function generateReservationReference() {
     const d = new Date();
     const stamp = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
     const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return `ON-${stamp}-${rand}`;
+    return `DEMO-ON-${stamp}-${rand}`;
   }
 
   async function submitReservation(payload) {
@@ -378,7 +367,7 @@
     const t = payload.totals;
     const reference = generateReservationReference();
 
-    /* Column names from table in Supabase */
+    /* Column names match the `reservations` table in Supabase. */
     const { error } = await supabaseClient.from('reservations').insert({
       reference: reference,
       full_name: v.fullName,
@@ -392,11 +381,10 @@
       promo_key: v.promoKey,
       notes: v.notes,
       payment_mode: v.paymentMode,
-      cash_arrangement: v.paymentMode === 'cash' ? v.cashArrangement : null,
+      cash_arrangement: v.paymentMode === 'cash' ? 'office-visit' : null,
       online_channel: v.paymentMode === 'online' ? v.onlineChannel : null,
       payment_ref: v.paymentMode === 'online' ? v.paymentRef : null,
       estimated_total: t.estimatedTotal,
-      deposit: t.deposit,
       status: 'pending'
     });
     if (error) {
@@ -442,12 +430,9 @@
     addRow(list, 'Estimated total', money(c.estimatedTotal));
     if (v.paymentMode === 'cash') {
       addRow(list, 'Whole payment at office', money(c.amountDueAtOffice));
-    } else {
-      addRow(list, 'Reservation deposit', money(c.deposit));
-      addRow(list, 'Remaining balance', money(c.remainingBalance));
     }
 
-    /* Payment status Banner: online = "Paid Successfully", cash = whole payment still due at the office */
+    /* Payment status banner: online = "Paid Successfully", cash = whole payment still due at the office */
     const statusBox = $('confirmStatus');
     if (v.paymentMode === 'online') {
       statusBox.dataset.state = 'paid';
@@ -460,7 +445,7 @@
     }
 
     setText('confirmNote', v.paymentMode === 'cash'
-      ? 'Your resevation is on a 48-hour hold until the whole payment is made at the office.'
+      ? 'Demo only: in the live system this would start a 48-hour pencil hold until the whole payment is made at the office. No date is booked yet.'
       : '');
 
     OkasyoUI.openModal('confirmModal');
@@ -509,7 +494,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* Preselection from landing page */
+  /* PRESELECTION FROM THE LANDING PAGE */
   function applyUrlPreselection() {
     const params = new URLSearchParams(window.location.search);
     const hall = params.get('hall');
@@ -518,7 +503,7 @@
     if (pkg && PACKAGES[pkg]) form.elements.catering.value = pkg;
   }
 
-  /* Reservation Form */
+  /* INIT */
   function init() {
     form.elements.eventDate.min = todayISO(); /* no past dates */
     applyUrlPreselection();

@@ -1,8 +1,4 @@
-
-/* Reservation deposit to lock a date (PHP). */
-const DEPOSIT_AMOUNT = 5000;
-
-/* Available Halls */
+/* Halls – keys are used in URLs: reservation.html?hall=<key> */
 const HALLS = {
   'bauan-grand-pavilion': {
     name: 'Bauan Grand Pavilion',
@@ -24,26 +20,27 @@ const HALLS = {
   }
 };
 
-/* Available Catering Packages */
+/* Catering packages – keys are used in URLs: reservation.html?package=<key> */
 const PACKAGES = {
   'executive-milestone': { name: 'Executive & Milestone', pricePerHead: 450 },
   'classic-bauan-feast': { name: 'Classic Bauan Feast', pricePerHead: 550 },
   'grand-celebration': { name: 'Grand Celebration', pricePerHead: 780 }
 };
 
+/* Promotions */
 const PROMOS = {
   'first-time': { name: 'First-Time Client Promo', percent: 20 },
   'repeat': { name: 'Repeat Client Discount', percent: 10 }
 };
 
-/* Available Time Slots */
+/* Time slots */
 const SLOTS = {
   morning: 'Morning',
   afternoon: 'Afternoon',
   evening: 'Evening'
 };
 
-/* Online Payment Accounts */
+/* Online payment accounts */
 const PAYMENT_ACCOUNTS = {
   gcash: {
     title: 'GCash Express Send',
