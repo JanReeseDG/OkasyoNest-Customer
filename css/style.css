@@ -194,13 +194,11 @@ section[id], div[id] { scroll-margin-top: var(--header-h); }
 .promo-card { width: min(360px, 100%); background: var(--card); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
 .promo-card__media { position: relative; }
 .promo-card__badge { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 4px 14px; border-radius: 8px; color: #fff; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-.promo-card__badge--green { background: #3F8F52; }
 .promo-card__badge--amber { background: #C27C3B; }
 .promo-card__label { position: absolute; left: 18px; bottom: 12px; z-index: 3; color: #fff; font-weight: 600; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
 .promo-card__body { padding: 24px 26px 26px; display: grid; gap: 8px; }
 .promo-card__body h3 { font-size: 1.6rem; }
 .promo-card__note { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(96, 48, 21, .35); font-size: .88rem; }
-.promo-card__note--green { color: #3F8F52; }
 .promo-card__note--amber { color: #B8692D; }
 
 /* ---------- 9. VENUES ---------- */
