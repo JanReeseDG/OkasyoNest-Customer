@@ -44,25 +44,25 @@ const SLOTS = {
 const PAYMENT_ACCOUNTS = {
   gcash: {
     title: 'GCash Express Send',
-    accountName: '[OkasyoNest GCash account name]',
-    accountNumber: '[GCash number – to be supplied]',
+    accountName: 'MA***N RY*N P.',
+    accountNumber: '09983787190',
     bankName: '',
     refPlaceholder: 'e.g., GCash Reference Number',
     qr: 'assets/images/gcash.png'
   },
   maya: {
     title: 'Maya Transfer',
-    accountName: '[OkasyoNest Maya account name]',
-    accountNumber: '[Maya number – to be supplied]',
+    accountName: 'KRI**AL MA**E TO***O',
+    accountNumber: '09544905065',
     bankName: '',
     refPlaceholder: 'e.g., Maya Reference Number',
     qr: 'assets/images/maya.png'
   },
   bank: {
-    title: 'Bank Transfer (BDO / BPI)',
-    accountName: '[OkasyoNest bank account name]',
-    accountNumber: '[Bank account number – to be supplied]',
-    bankName: '[Bank name – BDO or BPI]',
+    title: 'Bank Transfer',
+    accountName: 'Martin',
+    accountNumber: '0959529893',
+    bankName: 'BPI',
     refPlaceholder: 'e.g., Bank Transfer Reference Number'
   }
 };
