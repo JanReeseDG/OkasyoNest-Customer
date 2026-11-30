@@ -254,9 +254,9 @@ section[id], div[id] { scroll-margin-top: var(--header-h); }
 .avatar--deep { background: var(--deep); }
 
 /* ---------- 12. CTA + FOOTER ---------- */
-.cta { padding: clamp(56px, 8vw, 88px) 0; text-align: center; background: #DAB572; }
-.cta h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 22ch; margin-inline: auto; }
-.cta p { max-width: 52ch; margin: 16px auto 32px; }
+.cta { padding: clamp(32px, 5vw, 52px) 0; text-align: center; background: #DAB572; }
+.cta h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); max-width: 34ch; margin-inline: auto; }
+.cta p { max-width: 56ch; margin: 10px auto 20px; }
 .site-footer { background: var(--ink); color: #E8DCC5; padding-top: 56px; font-size: .9rem; }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr; gap: 40px; }
 .brand--footer { margin-bottom: 8px; }
